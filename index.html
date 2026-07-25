@@ -150,72 +150,6 @@
     opacity:0;
   }
 
-  /* ---------- blooming buds around the edges of the envelope ---------- */
-  .bud-wrap{
-    position:absolute;
-    width:40px;
-    height:40px;
-    z-index:8;
-    pointer-events:none;
-  }
-  .bud-tl{ top:-18px; left:-14px; }
-  .bud-tr{ top:-18px; right:-14px; }
-  .bud-bl{ bottom:-18px; left:-14px; }
-  .bud-br{ bottom:-18px; right:-14px; }
-  .bud-ml{ top:50%; left:-24px; margin-top:-20px; }
-  .bud-mr{ top:50%; right:-24px; margin-top:-20px; }
-
-  .bud-graphic{
-    position:absolute;
-    inset:0;
-    width:100%;
-    height:100%;
-    transform-origin:50% 70%;
-    transition:opacity 0.8s ease, transform 0.8s cubic-bezier(.34,1.4,.4,1);
-    filter:drop-shadow(0 3px 6px rgba(62,76,56,0.2));
-  }
-  #envelope.open .bud-graphic{
-    opacity:0;
-    transform:scale(0.3) rotate(20deg);
-  }
-
-  /* outer wrapper handles the bloom-open transition (opacity + scale) */
-  .bloom-outer{
-    position:absolute;
-    inset:0;
-    width:100%;
-    height:100%;
-    opacity:0;
-    transform:scale(0.25) rotate(-20deg);
-    transform-origin:50% 70%;
-    transition:opacity 0.8s ease, transform 0.8s cubic-bezier(.34,1.4,.4,1);
-    filter:drop-shadow(0 3px 6px rgba(62,76,56,0.2));
-  }
-  #envelope.open .bloom-outer{
-    opacity:1;
-    transform:scale(1) rotate(0deg);
-  }
-
-  /* inner wrapper spins continuously once the flower is open */
-  .bloom-spin{
-    width:100%;
-    height:100%;
-    animation:spin-slow 10s linear infinite;
-  }
-  .bloom-spin svg{ display:block; width:100%; height:100%; }
-  .bloom-spin.reverse{ animation-direction:reverse; }
-
-  @keyframes spin-slow{
-    from{ transform:rotate(0deg); }
-    to{ transform:rotate(360deg); }
-  }
-
-  .bud-tr .bud-graphic, .bud-tr .bloom-outer{ transition-delay:0.12s; }
-  .bud-bl .bud-graphic, .bud-bl .bloom-outer{ transition-delay:0.22s; }
-  .bud-br .bud-graphic, .bud-br .bloom-outer{ transition-delay:0.32s; }
-  .bud-ml .bud-graphic, .bud-ml .bloom-outer{ transition-delay:0.4s; }
-  .bud-mr .bud-graphic, .bud-mr .bloom-outer{ transition-delay:0.5s; }
-
   .card-peek{
     position:absolute;
     left:8%; right:8%;
@@ -249,7 +183,7 @@
     background:var(--paper);
     border:1px solid var(--gold-light);
     border-radius:6px;
-    padding:44px 32px 34px;
+    padding:98px 32px 34px;
     position:relative;
     box-shadow:0 30px 60px rgba(62,76,56,0.15), 0 4px 12px rgba(62,76,56,0.08);
     overflow:hidden;
@@ -259,26 +193,25 @@
     position:absolute;
     opacity:0.9;
   }
-  .branch.tl{ top:-16px; left:-20px; width:168px; transform:scaleX(1); }
-  .branch.br{ bottom:-16px; right:-20px; width:168px; transform:scale(-1,-1); }
+  .branch.tl{ top:-10px; left:-14px; width:120px; transform:scaleX(1); }
+  .branch.br{ bottom:-10px; right:-14px; width:120px; transform:scale(-1,-1); }
 
-  /* small blooming flowers echoing the envelope screen, tucked in the other two corners */
-  .corner-flower{
+  /* ---------- wisteria garlands ---------- */
+  .wisteria{
     position:absolute;
-    width:38px;
-    height:38px;
-    z-index:1;
-    filter:drop-shadow(0 3px 6px rgba(62,76,56,0.16));
-  }
-  .corner-flower.top-right{ top:-4px; right:-2px; }
-  .corner-flower.bottom-left{ bottom:-4px; left:-2px; }
-  .corner-flower .spin{
+    top:-8px;
+    left:0;
     width:100%;
-    height:100%;
-    animation:spin-slow 16s linear infinite;
+    height:auto;
+    pointer-events:none;
+    z-index:1;
   }
-  .corner-flower.reverse .spin{ animation-direction:reverse; }
-  .corner-flower svg{ display:block; width:100%; height:100%; }
+  .wisteria.bottom{
+    top:auto;
+    bottom:-6px;
+    transform:scale(1,-1);
+    opacity:0.85;
+  }
 
   .eyebrow{
     text-align:center;
@@ -422,23 +355,6 @@
   }
   .map-btn:hover{ background:var(--sage); transform:translateY(-1px); }
 
-  .gift-block{
-    text-align:center;
-    max-width:300px;
-    margin:0 auto;
-  }
-  .gift-block svg{
-    width:34px;
-    height:34px;
-    margin-bottom:8px;
-  }
-  .gift-block .gift-text{
-    font-size:0.92rem;
-    line-height:1.5;
-    color:var(--sage-deep);
-    font-style:italic;
-  }
-
   .footer-note{
     text-align:center;
     margin-top:28px;
@@ -486,8 +402,6 @@
     height:100%;
     object-fit:cover;
     display:block;
-    position:relative;
-    z-index:1;
   }
   .gallery-item .placeholder-label{
     position:absolute;
@@ -505,10 +419,6 @@
     text-align:center;
     padding:6px;
     opacity:0.8;
-    z-index:0;
-  }
-  .gallery-item.has-photo .placeholder-label{
-    display:none;
   }
   .gallery-item .placeholder-label svg{ width:22px; height:22px; opacity:0.6; }
   .gallery-hint{
@@ -516,6 +426,101 @@
     color:var(--sage);
     font-style:italic;
     margin-top:14px;
+  }
+
+  /* ---------- RSVP ---------- */
+  .rsvp-section{
+    margin-top:8px;
+    text-align:center;
+  }
+  .rsvp-form{
+    margin-top:18px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:14px;
+  }
+  .rsvp-form input[type="text"]{
+    width:100%;
+    max-width:300px;
+    padding:11px 16px;
+    border:1px solid var(--gold-light);
+    border-radius:30px;
+    background:var(--paper);
+    font-family:'Cormorant Garamond', serif;
+    font-size:1rem;
+    color:var(--ink);
+    text-align:center;
+    outline:none;
+    transition:border-color 0.25s ease;
+  }
+  .rsvp-form input[type="text"]:focus{ border-color:var(--gold); }
+
+  .rsvp-options{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+  .rsvp-btn{
+    padding:9px 20px;
+    border-radius:30px;
+    border:1px solid var(--sage);
+    background:transparent;
+    color:var(--sage-deep);
+    font-family:'Cinzel', serif;
+    font-size:0.68rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    cursor:pointer;
+    transition:background 0.25s ease, color 0.25s ease, transform 0.15s ease;
+  }
+  .rsvp-btn:hover{ transform:translateY(-1px); }
+  .rsvp-btn.selected{
+    background:var(--sage-deep);
+    color:var(--gold-light);
+    border-color:var(--sage-deep);
+  }
+  .rsvp-btn.selected[data-value="no"]{
+    background:var(--rose);
+    border-color:var(--rose);
+    color:var(--paper);
+  }
+
+  .rsvp-submit{
+    margin-top:4px;
+    padding:11px 30px;
+    background:var(--gold);
+    color:var(--paper);
+    border:none;
+    border-radius:30px;
+    font-family:'Cinzel', serif;
+    font-size:0.7rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    cursor:pointer;
+    transition:background 0.3s ease, transform 0.2s ease, opacity 0.2s ease;
+  }
+  .rsvp-submit:disabled{
+    opacity:0.45;
+    cursor:not-allowed;
+  }
+  .rsvp-submit:not(:disabled):hover{
+    background:#9c7638;
+    transform:translateY(-1px);
+  }
+
+  .rsvp-thanks{
+    margin-top:16px;
+    font-size:1rem;
+    font-style:italic;
+    color:var(--sage-deep);
+  }
+
+  .rsvp-error{
+    font-size:0.8rem;
+    color:var(--rose);
+    margin-top:-4px;
   }
 
   /* lightbox */
@@ -576,7 +581,7 @@
   }
 
   @media (prefers-reduced-motion: reduce){
-    .petal, .note-wave, #envelope .env-flap, .card-peek, .seal, .bud-graphic, .bloom-outer, .bloom-spin, .corner-flower .spin{ transition:none !important; animation:none !important; }
+    .petal, .note-wave, #envelope .env-flap, .card-peek, .seal{ transition:none !important; animation:none !important; }
   }
 
   @media (max-width:420px){
@@ -596,144 +601,13 @@
   </svg>
 </button>
 
-<!--
-  MÚSICA: este archivo debe estar en la MISMA carpeta que este HTML
-  para que "Risk It All - Bruno Mars.mp3" funcione tal cual está escrito abajo.
--->
-<audio id="bg-music" src="Risk It All - Bruno Mars.mp3" loop preload="auto"></audio>
+<audio id="bg-music" src="" loop preload="auto"></audio>
 
 <div id="scene">
 
   <div id="envelope-wrap">
     <div class="envelope-hint">Toca el sello para abrir</div>
     <div id="envelope" role="button" aria-label="Abrir invitación" tabindex="0">
-
-      <div class="bud-wrap bud-tl">
-        <svg class="bud-graphic" viewBox="0 0 40 40">
-          <path d="M20 8 C14 12 12 20 20 34 C28 20 26 12 20 8 Z" fill="#C08574"/>
-          <path d="M20 30 C18 33 16 35 14 36" stroke="#5B6E52" stroke-width="1.4" fill="none" stroke-linecap="round"/>
-        </svg>
-        <div class="bloom-outer">
-          <div class="bloom-spin">
-            <svg viewBox="0 0 40 40">
-              <g>
-                <ellipse cx="20" cy="10" rx="6" ry="10" fill="#E9D9DC"/>
-                <ellipse cx="20" cy="10" rx="6" ry="10" fill="#E9D9DC" transform="rotate(72 20 20)"/>
-                <ellipse cx="20" cy="10" rx="6" ry="10" fill="#DCC6CB" transform="rotate(144 20 20)"/>
-                <ellipse cx="20" cy="10" rx="6" ry="10" fill="#E9D9DC" transform="rotate(216 20 20)"/>
-                <ellipse cx="20" cy="10" rx="6" ry="10" fill="#DCC6CB" transform="rotate(288 20 20)"/>
-                <circle cx="20" cy="20" r="4.5" fill="#B68A46"/>
-              </g>
-            </svg>
-          </div>
-        </div>
-      </div>
-
-      <div class="bud-wrap bud-tr">
-        <svg class="bud-graphic" viewBox="0 0 40 40">
-          <path d="M20 8 C14 12 12 20 20 34 C28 20 26 12 20 8 Z" fill="#8FA07D"/>
-          <path d="M20 30 C22 33 24 35 26 36" stroke="#5B6E52" stroke-width="1.4" fill="none" stroke-linecap="round"/>
-        </svg>
-        <div class="bloom-outer">
-          <div class="bloom-spin reverse">
-            <svg viewBox="0 0 40 40">
-              <g>
-                <ellipse cx="20" cy="10" rx="6" ry="10" fill="#F3ECD9"/>
-                <ellipse cx="20" cy="10" rx="6" ry="10" fill="#F3ECD9" transform="rotate(72 20 20)"/>
-                <ellipse cx="20" cy="10" rx="6" ry="10" fill="#E4C98A" transform="rotate(144 20 20)"/>
-                <ellipse cx="20" cy="10" rx="6" ry="10" fill="#F3ECD9" transform="rotate(216 20 20)"/>
-                <ellipse cx="20" cy="10" rx="6" ry="10" fill="#E4C98A" transform="rotate(288 20 20)"/>
-                <circle cx="20" cy="20" r="4.5" fill="#8FA07D"/>
-              </g>
-            </svg>
-          </div>
-        </div>
-      </div>
-
-      <div class="bud-wrap bud-bl">
-        <svg class="bud-graphic" viewBox="0 0 40 40">
-          <path d="M20 8 C14 12 12 20 20 34 C28 20 26 12 20 8 Z" fill="#B68A46"/>
-          <path d="M20 30 C18 33 16 35 14 36" stroke="#5B6E52" stroke-width="1.4" fill="none" stroke-linecap="round"/>
-        </svg>
-        <div class="bloom-outer">
-          <div class="bloom-spin">
-            <svg viewBox="0 0 40 40">
-              <g>
-                <ellipse cx="20" cy="10" rx="6" ry="10" fill="#DCC6CB"/>
-                <ellipse cx="20" cy="10" rx="6" ry="10" fill="#DCC6CB" transform="rotate(72 20 20)"/>
-                <ellipse cx="20" cy="10" rx="6" ry="10" fill="#E9D9DC" transform="rotate(144 20 20)"/>
-                <ellipse cx="20" cy="10" rx="6" ry="10" fill="#DCC6CB" transform="rotate(216 20 20)"/>
-                <ellipse cx="20" cy="10" rx="6" ry="10" fill="#E9D9DC" transform="rotate(288 20 20)"/>
-                <circle cx="20" cy="20" r="4.5" fill="#5B6E52"/>
-              </g>
-            </svg>
-          </div>
-        </div>
-      </div>
-
-      <div class="bud-wrap bud-br">
-        <svg class="bud-graphic" viewBox="0 0 40 40">
-          <path d="M20 8 C14 12 12 20 20 34 C28 20 26 12 20 8 Z" fill="#5B6E52"/>
-          <path d="M20 30 C22 33 24 35 26 36" stroke="#5B6E52" stroke-width="1.4" fill="none" stroke-linecap="round"/>
-        </svg>
-        <div class="bloom-outer">
-          <div class="bloom-spin reverse">
-            <svg viewBox="0 0 40 40">
-              <g>
-                <ellipse cx="20" cy="10" rx="6" ry="10" fill="#E4C98A"/>
-                <ellipse cx="20" cy="10" rx="6" ry="10" fill="#E4C98A" transform="rotate(72 20 20)"/>
-                <ellipse cx="20" cy="10" rx="6" ry="10" fill="#F3ECD9" transform="rotate(144 20 20)"/>
-                <ellipse cx="20" cy="10" rx="6" ry="10" fill="#E4C98A" transform="rotate(216 20 20)"/>
-                <ellipse cx="20" cy="10" rx="6" ry="10" fill="#F3ECD9" transform="rotate(288 20 20)"/>
-                <circle cx="20" cy="20" r="4.5" fill="#C08574"/>
-              </g>
-            </svg>
-          </div>
-        </div>
-      </div>
-
-      <div class="bud-wrap bud-ml">
-        <svg class="bud-graphic" viewBox="0 0 40 40">
-          <path d="M20 8 C14 12 12 20 20 34 C28 20 26 12 20 8 Z" fill="#C9D6BC"/>
-          <path d="M20 30 C18 33 16 35 14 36" stroke="#5B6E52" stroke-width="1.4" fill="none" stroke-linecap="round"/>
-        </svg>
-        <div class="bloom-outer">
-          <div class="bloom-spin">
-            <svg viewBox="0 0 40 40">
-              <g>
-                <ellipse cx="20" cy="10" rx="6" ry="10" fill="#E9D9DC"/>
-                <ellipse cx="20" cy="10" rx="6" ry="10" fill="#E9D9DC" transform="rotate(72 20 20)"/>
-                <ellipse cx="20" cy="10" rx="6" ry="10" fill="#B68A46" transform="rotate(144 20 20)"/>
-                <ellipse cx="20" cy="10" rx="6" ry="10" fill="#E9D9DC" transform="rotate(216 20 20)"/>
-                <ellipse cx="20" cy="10" rx="6" ry="10" fill="#B68A46" transform="rotate(288 20 20)"/>
-                <circle cx="20" cy="20" r="4.5" fill="#8FA07D"/>
-              </g>
-            </svg>
-          </div>
-        </div>
-      </div>
-
-      <div class="bud-wrap bud-mr">
-        <svg class="bud-graphic" viewBox="0 0 40 40">
-          <path d="M20 8 C14 12 12 20 20 34 C28 20 26 12 20 8 Z" fill="#DCC6CB"/>
-          <path d="M20 30 C22 33 24 35 26 36" stroke="#5B6E52" stroke-width="1.4" fill="none" stroke-linecap="round"/>
-        </svg>
-        <div class="bloom-outer">
-          <div class="bloom-spin reverse">
-            <svg viewBox="0 0 40 40">
-              <g>
-                <ellipse cx="20" cy="10" rx="6" ry="10" fill="#F3ECD9"/>
-                <ellipse cx="20" cy="10" rx="6" ry="10" fill="#F3ECD9" transform="rotate(72 20 20)"/>
-                <ellipse cx="20" cy="10" rx="6" ry="10" fill="#C08574" transform="rotate(144 20 20)"/>
-                <ellipse cx="20" cy="10" rx="6" ry="10" fill="#F3ECD9" transform="rotate(216 20 20)"/>
-                <ellipse cx="20" cy="10" rx="6" ry="10" fill="#C08574" transform="rotate(288 20 20)"/>
-                <circle cx="20" cy="20" r="4.5" fill="#B68A46"/>
-              </g>
-            </svg>
-          </div>
-        </div>
-      </div>
-
       <div class="card-peek"></div>
       <div class="env-body"></div>
       <div class="env-flap">
@@ -748,6 +622,86 @@
 
   <div id="invitation">
     <div class="card">
+      <!-- CAPA 1: Wisterias originales -->
+      <svg class="wisteria" viewBox="0 0 440 100" preserveAspectRatio="none">
+        <path d="M0,8 C 90,26 150,2 220,14 C 290,26 350,2 440,10" stroke="#8FA07D" stroke-width="1.6" fill="none" opacity="0.8"/>
+        <g stroke="#8FA07D" stroke-width="1.1" fill="none" opacity="0.9">
+          <line x1="40" y1="16" x2="40" y2="52"/>
+          <line x1="95" y1="19" x2="95" y2="70"/>
+          <line x1="150" y1="10" x2="150" y2="40"/>
+          <line x1="215" y1="14" x2="215" y2="58"/>
+          <line x1="275" y1="20" x2="275" y2="44"/>
+          <line x1="335" y1="12" x2="335" y2="66"/>
+          <line x1="395" y1="15" x2="395" y2="48"/>
+        </g>
+        <g fill="#C08574">
+          <ellipse cx="36" cy="24" rx="6" ry="9" transform="rotate(-18 36 24)"/>
+          <ellipse cx="44" cy="34" rx="6" ry="9" transform="rotate(12 44 34)"/>
+          <ellipse cx="37" cy="45" rx="5" ry="8" opacity="0.85" transform="rotate(-8 37 45)"/>
+          <ellipse cx="150" cy="18" rx="6" ry="9" transform="rotate(-15 150 18)"/>
+          <ellipse cx="157" cy="28" rx="5" ry="8" opacity="0.85" transform="rotate(10 157 28)"/>
+          <ellipse cx="335" cy="20" rx="6" ry="9" transform="rotate(-12 335 20)"/>
+          <ellipse cx="342" cy="31" rx="6" ry="9" transform="rotate(14 342 31)"/>
+          <ellipse cx="334" cy="42" rx="5" ry="8" opacity="0.8" transform="rotate(-6 334 42)"/>
+        </g>
+        <g fill="#E4C98A">
+          <ellipse cx="93" cy="28" rx="6" ry="9" transform="rotate(-10 93 28)"/>
+          <ellipse cx="99" cy="39" rx="6" ry="9" transform="rotate(15 99 39)"/>
+          <ellipse cx="92" cy="50" rx="5" ry="8" opacity="0.85" transform="rotate(-5 92 50)"/>
+          <ellipse cx="97" cy="61" rx="5" ry="7" opacity="0.8" transform="rotate(8 97 61)"/>
+          <ellipse cx="273" cy="30" rx="6" ry="9" transform="rotate(-14 273 30)"/>
+          <ellipse cx="278" cy="40" rx="5" ry="7" opacity="0.85" transform="rotate(9 278 40)"/>
+          <ellipse cx="393" cy="24" rx="6" ry="9" transform="rotate(-10 393 24)"/>
+          <ellipse cx="398" cy="34" rx="5" ry="8" opacity="0.85" transform="rotate(12 398 34)"/>
+        </g>
+        <g fill="#7C9169" opacity="0.9">
+          <ellipse cx="213" cy="22" rx="6" ry="9" transform="rotate(-16 213 22)"/>
+          <ellipse cx="219" cy="33" rx="6" ry="9" transform="rotate(11 219 33)"/>
+          <ellipse cx="212" cy="44" rx="5" ry="8" opacity="0.85" transform="rotate(-7 212 44)"/>
+          <ellipse cx="217" cy="55" rx="5" ry="7" opacity="0.8" transform="rotate(6 217 55)"/>
+        </g>
+      </svg>
+
+      <!-- CAPA 2: Nuevas wisterias colgantes para darle volumen -->
+      <svg class="wisteria" style="top: 30px; transform: scale(-1, 1.15); opacity: 0.7;" viewBox="0 0 440 100" preserveAspectRatio="none">
+        <path d="M0,8 C 90,26 150,2 220,14 C 290,26 350,2 440,10" stroke="#8FA07D" stroke-width="1.6" fill="none" opacity="0.8"/>
+        <g stroke="#8FA07D" stroke-width="1.1" fill="none" opacity="0.9">
+          <line x1="40" y1="16" x2="40" y2="52"/>
+          <line x1="95" y1="19" x2="95" y2="70"/>
+          <line x1="150" y1="10" x2="150" y2="40"/>
+          <line x1="215" y1="14" x2="215" y2="58"/>
+          <line x1="275" y1="20" x2="275" y2="44"/>
+          <line x1="335" y1="12" x2="335" y2="66"/>
+          <line x1="395" y1="15" x2="395" y2="48"/>
+        </g>
+        <g fill="#C08574">
+          <ellipse cx="36" cy="24" rx="6" ry="9" transform="rotate(-18 36 24)"/>
+          <ellipse cx="44" cy="34" rx="6" ry="9" transform="rotate(12 44 34)"/>
+          <ellipse cx="37" cy="45" rx="5" ry="8" opacity="0.85" transform="rotate(-8 37 45)"/>
+          <ellipse cx="150" cy="18" rx="6" ry="9" transform="rotate(-15 150 18)"/>
+          <ellipse cx="157" cy="28" rx="5" ry="8" opacity="0.85" transform="rotate(10 157 28)"/>
+          <ellipse cx="335" cy="20" rx="6" ry="9" transform="rotate(-12 335 20)"/>
+          <ellipse cx="342" cy="31" rx="6" ry="9" transform="rotate(14 342 31)"/>
+          <ellipse cx="334" cy="42" rx="5" ry="8" opacity="0.8" transform="rotate(-6 334 42)"/>
+        </g>
+        <g fill="#E4C98A">
+          <ellipse cx="93" cy="28" rx="6" ry="9" transform="rotate(-10 93 28)"/>
+          <ellipse cx="99" cy="39" rx="6" ry="9" transform="rotate(15 99 39)"/>
+          <ellipse cx="92" cy="50" rx="5" ry="8" opacity="0.85" transform="rotate(-5 92 50)"/>
+          <ellipse cx="97" cy="61" rx="5" ry="7" opacity="0.8" transform="rotate(8 97 61)"/>
+          <ellipse cx="273" cy="30" rx="6" ry="9" transform="rotate(-14 273 30)"/>
+          <ellipse cx="278" cy="40" rx="5" ry="7" opacity="0.85" transform="rotate(9 278 40)"/>
+          <ellipse cx="393" cy="24" rx="6" ry="9" transform="rotate(-10 393 24)"/>
+          <ellipse cx="398" cy="34" rx="5" ry="8" opacity="0.85" transform="rotate(12 398 34)"/>
+        </g>
+        <g fill="#7C9169" opacity="0.9">
+          <ellipse cx="213" cy="22" rx="6" ry="9" transform="rotate(-16 213 22)"/>
+          <ellipse cx="219" cy="33" rx="6" ry="9" transform="rotate(11 219 33)"/>
+          <ellipse cx="212" cy="44" rx="5" ry="8" opacity="0.85" transform="rotate(-7 212 44)"/>
+          <ellipse cx="217" cy="55" rx="5" ry="7" opacity="0.8" transform="rotate(6 217 55)"/>
+        </g>
+      </svg>
+
       <svg class="branch tl" viewBox="0 0 120 90" fill="none">
         <path d="M4 4 C 20 20, 30 30, 34 46" stroke="#5B6E52" stroke-width="1.4" fill="none"/>
         <path d="M8 10 C 22 6, 34 10, 40 20" stroke="#B68A46" stroke-width="1.1" fill="none"/>
@@ -765,36 +719,6 @@
         <ellipse cx="15" cy="28" rx="6" ry="3" fill="#7C9169" transform="rotate(40 15 28)"/>
         <circle cx="42" cy="42" r="4" fill="#E4C98A"/>
       </svg>
-
-      <div class="corner-flower top-right">
-        <div class="spin">
-          <svg viewBox="0 0 40 40">
-            <g>
-              <ellipse cx="20" cy="10" rx="6" ry="10" fill="#E9D9DC"/>
-              <ellipse cx="20" cy="10" rx="6" ry="10" fill="#E9D9DC" transform="rotate(72 20 20)"/>
-              <ellipse cx="20" cy="10" rx="6" ry="10" fill="#DCC6CB" transform="rotate(144 20 20)"/>
-              <ellipse cx="20" cy="10" rx="6" ry="10" fill="#E9D9DC" transform="rotate(216 20 20)"/>
-              <ellipse cx="20" cy="10" rx="6" ry="10" fill="#DCC6CB" transform="rotate(288 20 20)"/>
-              <circle cx="20" cy="20" r="4.5" fill="#B68A46"/>
-            </g>
-          </svg>
-        </div>
-      </div>
-
-      <div class="corner-flower bottom-left reverse">
-        <div class="spin">
-          <svg viewBox="0 0 40 40">
-            <g>
-              <ellipse cx="20" cy="10" rx="6" ry="10" fill="#F3ECD9"/>
-              <ellipse cx="20" cy="10" rx="6" ry="10" fill="#F3ECD9" transform="rotate(72 20 20)"/>
-              <ellipse cx="20" cy="10" rx="6" ry="10" fill="#E4C98A" transform="rotate(144 20 20)"/>
-              <ellipse cx="20" cy="10" rx="6" ry="10" fill="#F3ECD9" transform="rotate(216 20 20)"/>
-              <ellipse cx="20" cy="10" rx="6" ry="10" fill="#E4C98A" transform="rotate(288 20 20)"/>
-              <circle cx="20" cy="20" r="4.5" fill="#8FA07D"/>
-            </g>
-          </svg>
-        </div>
-      </div>
 
       <div class="eyebrow">Nuestra Boda</div>
       <h1 class="title">Se unen en matrimonio</h1>
@@ -846,69 +770,49 @@
 
       <div class="divider">✦</div>
 
-      <div class="gift-block">
-        <svg viewBox="0 0 40 40" fill="none">
-          <rect x="4" y="10" width="32" height="22" rx="2" stroke="#B68A46" stroke-width="1.4"/>
-          <path d="M4 12 L20 25 L36 12" stroke="#B68A46" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
-          <path d="M20 6 C17 2 12 3 12 7 C12 10 16 12 20 15 C24 12 28 10 28 7 C28 3 23 2 20 6 Z" fill="#C08574"/>
-        </svg>
-        <div class="gift-text">
-          Tu cariño y compañía son nuestro mayor regalo.<br>
-          Si deseas tener un detalle con nosotros, preferimos lluvia de sobres.
-        </div>
-      </div>
-
-      <div class="divider">✦</div>
-
       <div class="gallery-section">
         <div class="label" style="font-family:'Cinzel',serif;font-size:0.62rem;letter-spacing:0.18em;color:var(--gold);text-transform:uppercase;">
           Nuestros momentos
         </div>
 
         <div class="gallery-grid" id="gallery-grid">
-          <!--
-            GALERÍA: reemplaza cada src="" con la ruta de tu foto
-            (por ejemplo src="fotos/foto1.jpg") y borra el div
-            .placeholder-label de esa celda. Puedes agregar o quitar
-            celdas .gallery-item copiando el bloque completo.
-          -->
           <div class="gallery-item" data-full="">
-            <img src="foto 1.jpg" alt="Foto de la boda 1" onload="this.closest('.gallery-item').classList.add('has-photo')" onerror="this.style.display='none'; this.closest('.gallery-item').classList.remove('has-photo')">
+            <img src="" alt="Foto de la boda 1" onerror="this.style.display='none'">
             <div class="placeholder-label">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="1.5"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5.5-5.5L9 17"/></svg>
               Foto 1
             </div>
           </div>
           <div class="gallery-item" data-full="">
-            <img src="foto 2.jpg" alt="Foto de la boda 2" onload="this.closest('.gallery-item').classList.add('has-photo')" onerror="this.style.display='none'; this.closest('.gallery-item').classList.remove('has-photo')">
+            <img src="" alt="Foto de la boda 2" onerror="this.style.display='none'">
             <div class="placeholder-label">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="1.5"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5.5-5.5L9 17"/></svg>
               Foto 2
             </div>
           </div>
           <div class="gallery-item" data-full="">
-            <img src="foto 3.jpg" alt="Foto de la boda 3" onload="this.closest('.gallery-item').classList.add('has-photo')" onerror="this.style.display='none'; this.closest('.gallery-item').classList.remove('has-photo')">
+            <img src="" alt="Foto de la boda 3" onerror="this.style.display='none'">
             <div class="placeholder-label">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="1.5"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5.5-5.5L9 17"/></svg>
               Foto 3
             </div>
           </div>
           <div class="gallery-item" data-full="">
-            <img src="foto 4.jpg" alt="Foto de la boda 4" onload="this.closest('.gallery-item').classList.add('has-photo')" onerror="this.style.display='none'; this.closest('.gallery-item').classList.remove('has-photo')">
+            <img src="" alt="Foto de la boda 4" onerror="this.style.display='none'">
             <div class="placeholder-label">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="1.5"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5.5-5.5L9 17"/></svg>
               Foto 4
             </div>
           </div>
           <div class="gallery-item" data-full="">
-            <img src="foto 5.jpg" alt="Foto de la boda 5" onload="this.closest('.gallery-item').classList.add('has-photo')" onerror="this.style.display='none'; this.closest('.gallery-item').classList.remove('has-photo')">
+            <img src="" alt="Foto de la boda 5" onerror="this.style.display='none'">
             <div class="placeholder-label">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="1.5"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5.5-5.5L9 17"/></svg>
               Foto 5
             </div>
           </div>
           <div class="gallery-item" data-full="">
-            <img src="foto 6.jpg" alt="Foto de la boda 6" onload="this.closest('.gallery-item').classList.add('has-photo')" onerror="this.style.display='none'; this.closest('.gallery-item').classList.remove('has-photo')">
+            <img src="" alt="Foto de la boda 6" onerror="this.style.display='none'">
             <div class="placeholder-label">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="1.5"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5.5-5.5L9 17"/></svg>
               Foto 6
@@ -917,6 +821,29 @@
         </div>
 
         <div class="gallery-hint">Toca una foto para verla en grande</div>
+      </div>
+
+      <div class="divider">✦</div>
+
+      <div class="rsvp-section">
+        <div class="label" style="font-family:'Cinzel',serif;font-size:0.62rem;letter-spacing:0.18em;color:var(--gold);text-transform:uppercase;">
+          Confirma tu asistencia
+        </div>
+
+        <form id="rsvp-form" class="rsvp-form">
+          <input type="text" id="rsvp-name" placeholder="Tu nombre completo" autocomplete="name" required>
+
+          <div class="rsvp-options">
+            <button type="button" class="rsvp-btn" data-value="si">Sí, ahí estaré</button>
+            <button type="button" class="rsvp-btn" data-value="no">No podré asistir</button>
+          </div>
+
+          <div id="rsvp-error" class="rsvp-error" style="display:none;">Escribe tu nombre y elige una opción</div>
+
+          <button type="submit" class="rsvp-submit" id="rsvp-submit">Confirmar</button>
+        </form>
+
+        <div id="rsvp-thanks" class="rsvp-thanks" style="display:none;"></div>
       </div>
 
       <div class="footer-note">Con amor, Oscar &amp; Lissette</div>
@@ -946,13 +873,12 @@
 
   function startMusic(){
     if(!bgMusic.getAttribute('src')){
-      // No hay mp3 cargado todavía: revisa el comentario junto a <audio id="bg-music">
       return;
     }
     bgMusic.play().then(()=>{
       musicPlaying = true;
       updateIcon();
-    }).catch(()=>{ /* el navegador bloqueó la reproducción automática */ });
+    }).catch(()=>{});
   }
 
   function toggleMusic(){
@@ -1010,7 +936,6 @@
   });
   musicToggle.addEventListener('click', toggleMusic);
 
-  // gallery lightbox
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightbox-img');
   const lightboxClose = document.getElementById('lightbox-close');
@@ -1018,7 +943,7 @@
   document.querySelectorAll('.gallery-item').forEach(item=>{
     item.addEventListener('click', ()=>{
       const img = item.querySelector('img');
-      if(!img || !img.getAttribute('src')) return; // sin foto cargada aún
+      if(!img || !img.getAttribute('src')) return; 
       lightboxImg.src = img.getAttribute('src');
       lightbox.classList.add('show');
     });
@@ -1027,6 +952,66 @@
   lightbox.addEventListener('click', (e)=>{
     if(e.target === lightbox) lightbox.classList.remove('show');
   });
+
+  // ---------- RSVP ----------
+  // Asegúrate de reemplazar esta URL con la que obtuviste en Apps Script 
+  const RSVP_ENDPOINT = "https://script.google.com/macros/s/AKfycbzb06A5eMruPDm5TZP3V4bgFNLoybC5BgGaNYEw3jvHeGVsfQyVhNJ8JsQIeREWNyb1/exec";
+
+  const rsvpForm = document.getElementById('rsvp-form');
+  const rsvpName = document.getElementById('rsvp-name');
+  const rsvpButtons = document.querySelectorAll('.rsvp-btn');
+  const rsvpSubmit = document.getElementById('rsvp-submit');
+  const rsvpError = document.getElementById('rsvp-error');
+  const rsvpThanks = document.getElementById('rsvp-thanks');
+  let attending = null;
+
+  rsvpButtons.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      attending = btn.getAttribute('data-value');
+      rsvpButtons.forEach(b=> b.classList.toggle('selected', b === btn));
+      rsvpError.style.display = 'none';
+    });
+  });
+
+  rsvpForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = rsvpName.value.trim();
+
+    if(!name || !attending){
+      rsvpError.style.display = 'block';
+      return;
+    }
+
+    rsvpSubmit.disabled = true;
+    rsvpSubmit.textContent = 'Enviando…';
+
+    const payload = new URLSearchParams({
+      nombre: name,
+      asistencia: attending === 'si' ? 'Sí' : 'No',
+      fecha: new Date().toISOString()
+    });
+
+    fetch(RSVP_ENDPOINT, {
+      method: 'POST',
+      mode: 'no-cors', 
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: payload.toString()
+    })
+    .then(()=>{
+      showThanks(attending);
+    })
+    .catch(()=>{
+      showThanks(attending);
+    });
+  });
+
+  function showThanks(value){
+    rsvpForm.style.display = 'none';
+    rsvpThanks.style.display = 'block';
+    rsvpThanks.textContent = value === 'si'
+      ? '¡Gracias! Tu confirmación fue recibida. Nos vemos en la boda 💛'
+      : 'Gracias por avisarnos, ¡te extrañaremos ese día! 🤍';
+  }
 })();
 </script>
 
